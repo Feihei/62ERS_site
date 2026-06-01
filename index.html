@@ -59,6 +59,10 @@
     text-shadow: 0 0 10px rgba(0,255,136,0.5);
     margin: 30px 0;
     animation: glow 2s ease-in-out infinite alternate;
+    overflow-x: auto;
+    overflow-y: hidden;
+    max-width: 100%;
+    -webkit-overflow-scrolling: touch;
   }
   
   @keyframes glow {
@@ -278,6 +282,19 @@
       opacity: 0; 
     }
   }
+
+  @media (max-width: 600px) {
+    .ascii-header {
+      font-size: 7px;
+      overflow-x: auto;
+    }
+  }
+
+  @media (min-width: 601px) and (max-width: 900px) {
+    .ascii-header {
+      font-size: 10px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -294,7 +311,7 @@
 
   <!-- 主标题 -->
   <h1 class="title-large">🎉 六二快乐 🎉</h1>
-  <p class="subtitle">—— 致永远的A62 ——</p>
+  <p class="subtitle">—— 致永远的A62ers ——</p>
   
   <!-- 彩色条纹 -->
   <div class="color-bar"></div>
@@ -315,8 +332,8 @@
 |  | ,'        |   :  ';  :|   :    .'   |   :   .':   : :-'   `--'---'   
 `--''           \   \    / ;   | .'      |   | ,'  |   |.'                
                  `---`--`  `---'         `----'    `---'                  
-                                                                                                              
-                                                                                 
+                                                                        
+                                                                          
               ,----..                                                          
     ,---,.   /   /   \  ,-.----.       ,---,.                ,---,.,-.----.    
   ,'  .' |  /   .     : \    /  \    ,'  .' |       ,---.  ,'  .' |\    /  \   
