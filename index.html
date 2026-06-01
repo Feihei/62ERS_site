@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎈六二快乐 🎈</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    min-height: 100vh;
+    background: #0a0a1a;
+    font-family: 'Noto Sans SC', monospace, sans-serif;
+    overflow-x: hidden;
+    color: #fff;
+  }
+  
+  /* 星空背景 */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+  }
+  
+  /* 主容器 */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+  }
+  
+  /* ASCII art标题区域 */
+  .ascii-header {
+    font-family: 'Courier New', 'Consolas', monospace;
+    font-size: 14px;
+    line-height: 1.2;
+    color: #00ff88;
+    white-space: pre;
+    text-shadow: 0 0 10px rgba(0,255,136,0.5);
+    margin: 30px 0;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  @keyframes glow {
+    0% { text-shadow: 0 0 10px rgba(0,255,136,0.3); }
+    100% { text-shadow: 0 0 20px rgba(0,255,136,0.8), 0 0 40px rgba(0,255,136,0.4); }
+  }
+  
+  .title-large {
+    font-size: clamp(36px, 8vw, 72px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff6b9d, #ffa751, #ffe259, #64dfdf, #95e1d3);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 3s ease infinite;
+    margin: 20px 0;
+    letter-spacing: 4px;
+  }
+  
+  @keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  .subtitle {
+    font-size: 18px;
+    color: #00ff88;
+    margin: 10px 0 30px;
+    opacity: 0.9;
+  }
+  
+  /* ASCII装饰框 */
+  .ascii-frame {
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    line-height: 1.3;
+    color: #ff6b9d;
+    white-space: pre;
+    margin: 30px auto;
+    text-shadow: 0 0 8px rgba(255,107,157,0.6);
+    animation: bounce 3s ease-in-out infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  
+  /* 祝福卡片 */
+  .wish-card {
+    background: linear-gradient(135deg, rgba(255,107,157,0.1), rgba(100,223,223,0.1));
+    border: 2px solid rgba(255,107,157,0.3);
+    border-radius: 20px;
+    padding: 30px;
+    margin: 30px 0;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .wish-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: conic-gradient(from 0deg, transparent, rgba(255,107,157,0.1), transparent, rgba(100,223,223,0.1), transparent);
+    animation: rotate 6s linear infinite;
+  }
+  
+  @keyframes rotate {
+    100% { transform: rotate(360deg); }
+  }
+  
+  .wish-card h2 {
+    font-size: 24px;
+    color: #00ff88;
+    margin-bottom: 15px;
+    position: relative;
+  }
+  
+  .wish-card p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.85);
+    position: relative;
+  }
+  
+  /* 班级特色区域 */
+  .class-section {
+    margin: 40px 0;
+  }
+  
+  .class-name {
+    font-family: 'Courier New', monospace;
+    font-size: clamp(48px, 10vw, 96px);
+    font-weight: 900;
+    color: #ffe259;
+    text-shadow: 
+      4px 4px 0px #ff6b9d,
+      8px 8px 0px rgba(0,0,0,0.3);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  
+  /* ASCII动画角色 */
+  .ascii-characters {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+  
+  .ascii-char {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: pre;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  .ascii-char:nth-child(1) { color: #ff6b9d; animation-delay: 0s; }
+  .ascii-char:nth-child(2) { color: #64dfdf; animation-delay: 0.5s; }
+  .ascii-char:nth-child(3) { color: #ffe259; animation-delay: 1s; }
+  .ascii-char:nth-child(4) { color: #95e1d3; animation-delay: 1.5s; }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(2deg); }
+    75% { transform: translateY(5px) rotate(-2deg); }
+  }
+  
+  /* 彩色条纹 */
+  .color-bar {
+    height: 4px;
+    background: linear-gradient(90deg, 
+      #ff6b9d, #ffa751, #ffe259, 
+      #64dfdf, #95e1d3, #a8a4e1, #ff6b9d);
+    background-size: 200% 100%;
+    animation: bar-move 3s linear infinite;
+    margin: 30px 0;
+    border-radius: 2px;
+  }
+  
+  @keyframes bar-move {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+  }
+  
+  /* 底部ASCII */
+  .footer-ascii {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    white-space: pre;
+    margin-top: 50px;
+    opacity: 0.6;
+  }
+  
+  /* 飘落动画 */
+  .firework {
+    position: fixed;
+    top: -10px;
+    font-family: 'Courier New', monospace;
+    font-size: 16px;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 1;
+    animation: firework-fall linear infinite;
+  }
+
+  .click-firework {
+    position: fixed;
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+    animation: click-firework-burst 1s ease-out forwards;
+  }
+  
+  @keyframes click-firework-burst {
+    0% { 
+      transform: translate(-50%, -50%) scale(0); 
+      opacity: 1; 
+    }
+    20% { 
+      transform: translate(-50%, -50%) scale(1.2); 
+      opacity: 1; 
+    }
+    100% { 
+      transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(0.3); 
+      opacity: 0; 
+    }
+  }
+
+  
+  @keyframes firework-fall {
+    0% { 
+      transform: translateY(-20px) scale(1); 
+      opacity: 1; 
+    }
+    50% { 
+      opacity: 0.8; 
+    }
+    100% { 
+      transform: translateY(100vh) scale(0.5); 
+      opacity: 0; 
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- 星空背景 -->
+<div class="stars" id="stars"></div>
+
+<!-- 飘落彩纸 -->
+<div id="confetti-container"></div>
+
+<div class="container">
+  <!-- 彩色条纹 -->
+  <div class="color-bar"></div>
+
+  <!-- 主标题 -->
+  <h1 class="title-large">🎉 六二快乐 🎉</h1>
+  <p class="subtitle">—— 致永远的A62 ——</p>
+  
+  <!-- 彩色条纹 -->
+  <div class="color-bar"></div>
+  
+  <!-- ASCII 艺术字 -->
+  <div class="ascii-header">
+    
+   ,---,                         ,----,      ,---,.,-.----.    .--.--.    
+  '  .' \          ,---.       .'   .' \   ,'  .' |\    /  \  /  /    '.  
+ /  ;    '.       /     \    ,----,'    |,---.'   |;   :    \|  :  /`. /  
+:  :       \     /    / '    |    :  .  ;|   |   .'|   | .\ :;  |  |--`   
+:  |   /\   \   .    ' /     ;    |.'  / :   :  |-,.   : |: ||  :  ;_     
+|  :  ' ;.   : '    / ;      `----'/  ;  :   |  ;/||   |  \ : \  \    `.  
+|  |  ;/  \   \|   :  \        /  ;  /   |   :   .'|   : .  /  `----.   \ 
+'  :  | \  \ ,';   |   ``.    ;  /  /-,  |   |  |-,;   | |  \  __ \  \  | 
+|  |  '  '--'  '   ;      \  /  /  /.`|  '   :  ;/||   | ;\  \/  /`--'  / 
+|  :  :        '   |  .\  |./__;      :  |   |    \:   ' | \.'--'.     /  
+|  | ,'        |   :  ';  :|   :    .'   |   :   .':   : :-'   `--'---'   
+`--''           \   \    / ;   | .'      |   | ,'  |   |.'                
+                 `---`--`  `---'         `----'    `---'                  
+                                                                                                              
+                                                                                 
+              ,----..                                                          
+    ,---,.   /   /   \  ,-.----.       ,---,.                ,---,.,-.----.    
+  ,'  .' |  /   .     : \    /  \    ,'  .' |       ,---.  ,'  .' |\    /  \   
+,---.'   | .   /   ;.  \;   :    \ ,---.'   |      /__./|,---.'   |;   :    \  
+|   |   .'.   ;   /  ` ;|   | .\ : |   |   .' ,---.;  ; ||   |   .'|   | .\ :  
+:   :  :  ;   |  ; \ ; |.   : |: | :   :  |-,/___/ \  | |:   :  |-,.   : |: |  
+:   |  |-,|   :  | ; | '|   |  \ : :   |  ;/|\   ;  \ ' |:   |  ;/||   |  \ :  
+|   :  ;/|.   |  ' ' ' :|   : .  / |   :   .' \   \  \: ||   :   .'|   : .  /  
+|   |   .''   ;  \; /  |;   | |  \ |   |  |-,  ;   \  ' .|   |  |-,;   | |  \  
+'   :  '   \   \  ',  / |   | ;\  \'   :  ;/|   \   \   ''   :  ;/||   | ;\  \ 
+|   |  |    ;   :    /  :   ' | \.'|   |    \    \   `  ;|   |    \:   ' | \.' 
+|   :  \     \   \ .'   :   : :-'  |   :   .'     :   \ ||   :   .':   : :-'   
+|   | ,'      `---`     |   |.'    |   | ,'        '---" |   | ,'  |   |.'     
+`----'                  `---'      `----'                `----'    `---'       
+                                                                               
+  </div>
+  
+  <!-- ASCII 动画角色 -->
+  <div class="ascii-characters">
+    <div class="ascii-char">
+   ╭(●'◡'●)╮
+  / A62  \
+ ( 六二快乐 )
+  \  ^__^  /
+   \(oo)\_______
+    (__)\       )\/\
+        ||----w |
+        ||     ||
+    </div>
+    
+    <div class="ascii-char">
+   ┏(ˇ㉨ˇ)┛
+   ┃ 62 ┃
+   ┗⊂₍◉/₎┛
+   
+   ✧･ﾟ: *✧
+ ･ﾟ: *  六二
+   *: *･ﾟ✧
+    *: *･ﾟ✧
+    </div>
+    
+    <div class="ascii-char">
+  ╭━━╮
+  ╰╮┌╯62班节
+   ╭╯❤️
+   ╰┳╯
+  ╭┻╮
+  ╰╮┃╯
+   ╰╯
+    </div>
+    
+    <div class="ascii-char">
+  ★ A62 ★
+  ╔══╗
+  ║ 62 ║
+  ╚══╝
+  ┌────┐
+  │六二│
+  │快乐│
+  └────┘
+    </div>
+  </div>
+  
+  <div class="color-bar"></div>
+  
+  <!-- 祝福卡片 -->
+  <div class="wish-card">
+    <h2>🌟 给A62ers的祝福 🌟</h2>
+    <p>
+      在这个特别的日子里<br>
+      愿A62的每一个你<br>
+      永远保持童心未泯的笑容 😊<br>
+      像星星一样闪闪发光 ✨<br>
+      像彩虹一样绚烂多彩 🌈<br><br>
+      <strong style="color: #00ff88;">A62ers，六二快乐！🎈🎊🎉</strong>
+    </p>
+  </div>
+  
+  <!-- 底部 -->
+  <div class="footer-ascii">
+  ╔═══════════════════════════════════════════╗
+  ║  Made with ❤️ for A62ers              ║
+  ║  Happy Children\'s Day 2026               ║
+  ╚═══════════════════════════════════════════╝
+  </div>
+  
+</div>
+
+<script>
+// 生成星空
+function createStars() {
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 100; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+    starsContainer.appendChild(star);
+  }
+}
+
+// 生成 ASCII 烟花
+function createFireworks() {
+  const container = document.getElementById('confetti-container');
+  const fireworks = ['★', '✦', '✧', '⚡', '✶', '✴', '✹', '❂', '◈', '◉', '●', '○', '◆', '◇'];
+  const colors = ['#ff6b9d', '#ffa751', '#ffe259', '#64dfdf', '#95e1d3', '#a8a4e1', '#ff9aa2'];
+  
+  for (let i = 0; i < 30; i++) {
+    const fw = document.createElement('div');
+    fw.className = 'firework';
+    fw.textContent = fireworks[Math.floor(Math.random() * fireworks.length)];
+    fw.style.left = Math.random() * 100 + '%';
+    fw.style.color = colors[Math.floor(Math.random() * colors.length)];
+    fw.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    fw.style.animationDelay = Math.random() * 15 + 's';
+    fw.style.fontSize = (Math.random() * 10 + 12) + 'px';
+    container.appendChild(fw);
+  }
+}
+
+createStars();
+createFireworks();
+// 点击烟花效果
+function createClickFirework(x, y) {
+  const particles = ['★', '✦', '✧', '⚡', '✶', '✴', '✹', '❂', '◈', '◉', '●', '○', '◆', '◇', '✿', '❀', '✾', '❁'];
+  const colors = ['#ff6b9d', '#ffa751', '#ffe259', '#64dfdf', '#95e1d3', '#a8a4e1', '#ff9aa2', '#fff'];
+  
+  const count = 15; // 粒子数量
+  
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'click-firework';
+    particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+    particle.style.left = x + 'px';
+    particle.style.top = y + 'px';
+    particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+    
+    // 随机方向散开
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+    const distance = 50 + Math.random() * 100;
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * distance;
+    
+    particle.style.setProperty('--tx', tx + 'px');
+    particle.style.setProperty('--ty', ty + 'px');
+    particle.style.animation = `click-firework-burst ${0.6 + Math.random() * 0.4}s ease-out forwards`;
+    
+    document.body.appendChild(particle);
+    
+    // 动画结束后移除
+    setTimeout(() => {
+      particle.remove();
+    }, 1200);
+  }
+}
+
+// 监听点击事件
+document.addEventListener('click', (e) => {
+  createClickFirework(e.clientX, e.clientY);
+});
+
+</script>
+
+</body>
+</html>
